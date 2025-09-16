@@ -1,0 +1,181 @@
+MONGO DB
+-----------------------------
+database used to store and manage data permanently
+
+SQL                                              MONGODB
+---------------------------------------------------------
+
+-Relational/sql dbms             -document oriented/noSql dgms
+-store data in table with        -store data as collection of json documents
+rows and column                  -use dynamic schema 
+-uses fixed schema               -optimized for scalablity and performance
+-optimized for complex join      -limited set of datatypes
+and transactions
+-support rich set of data types
+-used in traditional business app   -used in big data and real time app
+
+
+
+MONGODB QUERIES
+---------------
+
+-show databases:to show databases
+-use Database_name:to acess database
+-show collections:to show collections created under database
+-find():read all documents from a collection
+-read a document stored in a collection based on a condtion, use:findOne({key:value})
+-insertOne({key:value}):to insert single document
+-insertMany([{key:value},{key:value}]):to insert multiple document
+-countDocuments():display total documents count in a collection
+-to limit count of document read from collection,user limit(number)
+-sort({key:1/-1}):to sort documents based on field in the collection
+-skip(number):skip data while reading the document
+-comparison operators
+--------------------
+$eq      Equal
+$ne      Not Equal
+$gt      greater than
+$gte     greater than or equal to
+$lt      less than
+$lte     less than or equal to
+$in      matches any in array
+$nin     not in array
+
+-$exists: is a query operator used to check whether a field exist in a document
+-$expr:used to compare to 2 field within the document
+-updateOne/updateMany():to update document in a collection
+db.users.updateOne({age:35},{$set:{age:36}})
+   -$set
+-deleteOne()/deleteMany():to delete one collection -db.users.deleteMany({name:{$exist:true}})
+-Aggregation:used to join multiple collection to get common result
+syntax:db.collection_name.aggregate({$lookup:{from:<collection to join},
+localField:<field from the input document>,
+foreignField:<field from the document from "from" collection>,
+as:<output array field name>})
+-db.users.aggregate({$lookup:{from:'projects',localField:'email',foreignField:'userId',as:'projectDetails'}})
+
+
+NODE JS--SERVER
+---------------
+-Runtime environment +js library for js
+-Features
+   -extremely Fast 
+   -asychrnous in nature
+   -single threaded with event lookup
+   -highly scalable
+   -open source
+   -node js global object:it can be accessed anywhere from node js without exporting/imporitng
+   -ex:console.log()
+   -node js module system:a file is considered as module in node , to acess data from one file it has to export from there and before using it in another file it has to import
+      -to import:require('module name"/path)
+      -to export:module.exports/exports
+
+   -Built in modules in node js
+     -fs:file system handling file related events
+     -http:used to create webserver
+     -https:used to create webserver
+     -crypto:providing tool like hashing,encryption
+     -events:works with eventemmiter
+     -process:used to provide currently running process in node js app
+     -environmental variable:used to hold configuartional data regarding the project. to acess e v through out ethe app use 'process.env.variable_name'
+   -node js package
+    -used to resolve common problems
+    -we have to install packages via npm
+    -it add package.json,package_lock.json,and node modules
+
+
+ -back-end concepts
+   -client server architecture
+   -REST Api: http requests and data in the form of json
+   -CRUD-create(POST),READ(GET),Update(PUT),DELETE(DELETE)
+   -cors(Cross  Origin Resource Sharing)protcol must be enabled in server
+   
+
+  EXPRESS-Framework of Nodejs
+  ---------------------------
+  -used in client-server application as web server
+  -steps to create express server
+     -create a server folder
+     -to create package.json use 'npm init -y'
+     -update package.json 'script' as "start":"node index.js"
+     -create index.js file
+     -install following packages
+      -express,npm i express
+      -dotenv, npm i dot env
+      -cors, npm i cors
+      -create .gitignore file
+      -create .env file
+      -import dotenv, express and cors
+      -define server in index.js file
+          -create express server
+          -enable cors in server
+          -use default json parser in server(middleware)
+          -create port 
+          -start to listen server app for client
+          -run the server
+
+    MONGOOSE -object data model(ODM)for node js
+    ----------------------------------------------
+    1.install mongoose:npm i mongoose
+    2.create schema:structure of the document that we want to store in a collection
+      -create object of schema class
+    3.create model:copy of collection in MONGODB
+       to create model call model() method
+    4.create model to define schema and model for MONGODB using mongoose
+    -create a folder 
+    -create a js file to define scehma and model
+    -import mongoose
+    -create schema object to define structure of document
+    -export model
+
+
+
+  JSON WEB TOKEN -JWT
+  -------------------
+
+  -install using the command npm i jsonwebtoken
+  -library used for authentication in client server requests
+  -generate token if login success
+     -token creation using jwt: use sign (payload,password)
+     -payload-it is the data that we want to store inside the token
+     -password: can be any data that has to define in .env file
+
+-MIDDLEWARE
+     -used to control req-response cycle in server
+     -before resolving a request server can perform any task (authentication,data format changing etc)using middlewware
+     -middleware are function with arguments request,response,next
+       request:will give you client request
+       response:object will give you server response
+       next:method used to control request
+
+
+       middleware can be two types
+       -application sepcific:middleware will active for all client request
+       -router specific:middleware active for only selected route/path
+
+       -token verifcation using jwt: verify(token,password)
+      - return a response if token verified else thrown an error
+
+
+     -MULTER-Node js middleware for handling  multipart/formdata
+     ------------------------------------------------------------
+
+     -multer add body and file key in object
+     -install multer using npm i multer
+     -multer can used to define storage space for upload file 
+     -to handle multer/formdata request using multer
+                 -create a js file inside middleware folder
+                 -import multer
+                 -create a folder in server to store uploaded files
+                 -define multer storage in js
+
+
+   -CONTEXT API
+   ----------------------------------------------------------------------
+
+   -provide a centralised way to manage state across components 
+   -share specific info:with multiple components without props drilling
+   -steps  
+         -creating CONTEXT:creating coontext using 'createContext()'
+         -providing Context:use Provider of the context,so it helps to provide data to components
+         -consuming the context :access/use data shared using context api 'useContext()'hook.

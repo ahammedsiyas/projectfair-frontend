@@ -1,0 +1,74 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cal+Sans&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Dancing+Script:wght@400..700&family=Eagle+Lake&family=Forum&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Italianno&family=Montserrat:ital,wght@0,100..900;1,100..900&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Special+Gothic+Expanded+One&family=Zen+Dots&display=swap');
+
+*{
+
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.text-gradient {
+  background: -webkit-linear-gradient(315deg, #1e30f3 0%, #e21e80 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-imp{
+  color: #e21e80 !important;
+}
+
+.responsive-image{
+  font-size: 10vw;
+  word-break: break-word;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.2;
+  max-width: 100%;
+}
+.blur-input {
+  background-color: rgba(255, 255, 255, 0.2) !important; 
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;        /* Safari support */
+  border: 1px solid rgba(255, 255, 255, 0.3) !important; /* subtle border */
+  border-radius: 8px !important;
+  color: white !important;                               
+  padding: 10px 12px !important;
+  outline: none !important;
+}
+
+.form-floating > .form-control {
+  color: white !important;
+  margin-top: 10px; 
+}
+
+.custom-modal .modal-content {
+  background-color: rgba(172, 137, 172, 0.2) !important; /* Dark semi-transparent */
+  color: white;
+}
+
+.custom-modal .modal-body {
+  background-color: transparent !important; /* Body transparent if you want */
+}
+
+.modal-backdrop.show {
+  background-color: rgba(122, 120, 120, 0.6) !important; /* Keep outside dim */
+  backdrop-filter: blur(4px); /* Optional blur */
+}
+
+
+.form-floating > label {
+  color: rgba(255, 255, 255, 0.2) !important; /* floating label */
+  font-size: 15px;
+}
+@media screen and (max-width:480px) {
+  #headImg{
+
+    display: none;
+  }
+.break-sm{
+  display: block;
+}
+
+  
+}
